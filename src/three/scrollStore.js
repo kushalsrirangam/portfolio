@@ -15,6 +15,9 @@ export const SECTION_IDS = [
 export const scrollStore = {
   // Fractional station index (0 = home, 6 = contact) the camera should be at.
   station: 0,
+  // Which side the current section's text panel is on (wide screens):
+  // > 0 panel on the left, < 0 on the right, 0 none. Set by the camera rig.
+  frame: 0,
   // Normalised pointer position, -1..1 on each axis.
   pointer: { x: 0, y: 0 },
 };

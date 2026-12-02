@@ -10,6 +10,7 @@ import AchievementsSection from "./components/AchievementsSection";
 import ContactSection from "./components/ContactSection";
 import Footer from "./components/Footer";
 import ProjectDetails from "./components/pages/ProjectDetails";
+import ScreenLayer from "./components/screens/ScreenLayer";
 
 // The 3D office loads separately so the text appears first.
 const Scene3D = lazy(() => import("./three/Scene3D"));
@@ -20,6 +21,8 @@ function Home() {
       <Suspense fallback={null}>
         <Scene3D />
       </Suspense>
+      {/* Click a screen in the office to go inside it */}
+      <ScreenLayer />
       <Navbar />
       {/* Sections scroll over the fixed 3D scene; the camera follows them. */}
       <main className="relative z-10 overflow-x-clip">
