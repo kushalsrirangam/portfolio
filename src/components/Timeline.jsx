@@ -19,7 +19,7 @@ export default function Timeline() {
             <div className="glass p-4 flex-1 min-w-0 text-left">
               <div className="font-semibold text-xl">{item.title}</div>
               <div className="text-[#00ffe7] font-medium">{item.org}</div>
-              <div className="text-gray-300 text-md mt-1">{item.desc}</div>
+              {item.desc && <div className="text-gray-300 text-md mt-1">{item.desc}</div>}
             </div>
           </motion.div>
         ))}

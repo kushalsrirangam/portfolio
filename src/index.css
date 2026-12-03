@@ -60,3 +60,40 @@ html {
 .animate-text-glow {
   animation: glow 2s ease-in-out infinite alternate;
 }
+
+/* While the visitor is inside one of the office screens, the page fades
+   away so only the 3D office and that screen's app remain. */
+#root > main,
+#root > nav {
+  transition: opacity 0.5s ease;
+}
+body[data-inside] #root > main,
+body[data-inside] #root > nav {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Slides ease in from a slightly lower, dimmer start, but are never fully
+   hidden if the animation is slow to run. */
+@keyframes fadein {
+  from {
+    opacity: 0.6;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Far-away screen markers shrink to a dot; the label returns on hover. */
+.hotspot[data-compact="true"] .hotspot-label {
+  display: none;
+}
+.hotspot[data-compact="true"]:hover .hotspot-label,
+.hotspot[data-compact="true"]:focus-visible .hotspot-label {
+  display: inline;
+}
+.hotspot[data-compact="true"] {
+  padding-right: 0.375rem;
+}
