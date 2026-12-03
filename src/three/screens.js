@@ -51,8 +51,10 @@ export const SCREENS = [
 export const hotspotEls = {};
 
 // Which screen the visitor is inside. `arrived` turns true once the camera
-// has finished flying in, which is when the screen's app appears.
-let state = { focus: null, arrived: false };
+// has finished flying in, which is when the screen's app appears. `ready`
+// is set by the camera on its first frame; until then (or if the 3D office
+// cannot run at all) screens open straight away, without the flight.
+let state = { focus: null, arrived: false, ready: false };
 const listeners = new Set();
 
 export const screenStore = {
@@ -72,7 +74,7 @@ export function useScreenState() {
 }
 
 export function openScreen(id) {
-  screenStore.set({ focus: id, arrived: false });
+  screenStore.set({ focus: id, arrived: !state.ready });
 }
 
 export function closeScreen() {

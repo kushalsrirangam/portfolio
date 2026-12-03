@@ -66,7 +66,8 @@ function CameraRig() {
   useFrame((state, dt) => {
     const cam = state.camera;
     const step = Math.min(dt, 0.1);
-    const { focus, arrived } = screenStore.get();
+    const { focus, arrived, ready } = screenStore.get();
+    if (!ready) screenStore.set({ ready: true });
 
     const k = 1 - Math.exp(-step * 3.5);
     current.current += (scrollStore.station - current.current) * k;

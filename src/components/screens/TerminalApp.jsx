@@ -1,77 +1,54 @@
 import { useEffect, useRef, useState } from "react";
-import projects from "../../data/projects";
-import skills from "../../data/skills";
-import milestones from "../../data/timeline";
-import achievements from "../../data/achievements";
 import contact from "../../data/contact";
 import { closeScreen } from "../../three/screens";
 
 const PROMPT = "kushal@office:~$";
 
-// Each command returns lines; a line is a string or [text, className] or a
-// link { text, href }.
+// The terminal is the home of "About me". Other topics have their own
+// place in the office, so asking for them points there instead of
+// repeating the information.
+const ELSEWHERE = {
+  projects: "My projects live on the computer (the big monitor).",
+  skills: "My tech stack is on the meeting-room TV.",
+  experience: "My journey is on the Timeline section of the page.",
+  awards: "My awards are on the Achievements section of the page.",
+  contact: "There's a note with my contact details on the laptop.",
+  resume: "My resume is attached to the note on the laptop.",
+  education: "My M.S. is on the Timeline section of the page.",
+};
+
+// Each command returns lines; a line is a string or [text, className].
 const COMMANDS = {
   help: () => [
     "Commands:",
     ["  about        who I am", "text-slate-300"],
-    ["  projects     what I've built   (project <number> for details)", "text-slate-300"],
-    ["  skills       my tech stack", "text-slate-300"],
-    ["  experience   my journey so far", "text-slate-300"],
-    ["  awards       recognition and certifications", "text-slate-300"],
-    ["  contact      how to reach me", "text-slate-300"],
-    ["  resume       download my resume", "text-slate-300"],
-    ["  clear        clear the screen      exit   back to the office", "text-slate-300"],
+    ["  interests    what I like to work on", "text-slate-300"],
+    ["  clear        clear the screen", "text-slate-300"],
+    ["  exit         back to the office", "text-slate-300"],
   ],
   about: () => [
     [`${contact.name} — ${contact.title}`, "text-white font-semibold"],
-    contact.education,
-    "I build AI systems that work in the real world: multi-agent incident",
-    "response, computer vision on edge devices, RAG and data storytelling.",
-    "Published at IEEE AIIoT 2025 and won the MIT RAISE Global AI Hackathon.",
+    "I'm passionate about AI, ML, and building smart, user-focused solutions:",
+    "systems that work outside the notebook and make a difference for the",
+    "people who use them. Always exploring tech that makes a difference.",
   ],
   whoami: () => COMMANDS.about(),
-  projects: () => [
-    ...projects.map((p, i) => [`  [${i + 1}] ${p.title}  (${p.year})`, "text-slate-200"]),
-    ["Type project <number> for details, e.g. project 1", "text-slate-500"],
+  interests: () => [
+    ["  • AI agents that investigate and explain, with a human in the loop", "text-slate-200"],
+    ["  • Computer vision on small, real-world devices", "text-slate-200"],
+    ["  • Retrieval-augmented answers grounded in real data", "text-slate-200"],
+    ["  • Turning data into stories people can explore", "text-slate-200"],
   ],
-  skills: () => {
-    const byType = {};
-    skills.forEach((s) => (byType[s.type] = [...(byType[s.type] || []), s.name]));
-    return Object.entries(byType).map(([type, names]) => [`  ${type.padEnd(15)} ${names.join(", ")}`, "text-slate-200"]);
-  },
-  experience: () =>
-    milestones.flatMap((m) => [
-      [`  ${m.date.padEnd(9)} ${m.title}`, "text-white"],
-      [`            ${m.org}`, "text-cyan-300"],
-    ]),
-  awards: () =>
-    achievements.map((a) => [`  ${a.date.padEnd(11)} ${a.title}`, "text-amber-200"]),
-  contact: () => [
-    { text: `  email     ${contact.email}`, href: `mailto:${contact.email}` },
-    { text: `  linkedin  ${contact.linkedin}`, href: contact.linkedin },
-    { text: `  github    ${contact.github}`, href: contact.github },
-  ],
-  resume: () => [{ text: "  Download resume (PDF)", href: contact.resume, download: true }],
-  ls: () => [["about.txt  projects/  skills.json  experience.log  awards/  contact.vcf  resume.pdf", "text-slate-300"]],
-  sudo: () => [["Permission granted. Let's talk: type contact.", "text-emerald-300"]],
+  ls: () => [["about.txt  interests.md", "text-slate-300"]],
+  sudo: () => [["Permission granted. You'll find my contact details on the laptop.", "text-emerald-300"]],
 };
-const SUGGESTIONS = ["help", "about", "projects", "skills", "experience", "awards", "contact", "resume"];
+const SUGGESTIONS = ["help", "about", "interests"];
 
 function run(input) {
-  const [cmd, arg] = input.trim().toLowerCase().split(/\s+/);
+  const [cmd] = input.trim().toLowerCase().split(/\s+/);
   if (!cmd) return [];
-  if (cmd === "project") {
-    const p = projects[Number(arg) - 1];
-    if (!p) return [[`project: try a number from 1 to ${projects.length}`, "text-rose-300"]];
-    return [
-      [p.title, "text-white font-semibold"],
-      p.description,
-      ...p.features.map((f) => [`  • ${f}`, "text-slate-300"]),
-      [`  stack: ${p.tech.join(", ")}`, "text-cyan-300"],
-      ...(p.github ? [{ text: `  code: ${p.github}`, href: p.github }] : []),
-    ];
-  }
-  if (COMMANDS[cmd]) return COMMANDS[cmd](arg);
+  if (COMMANDS[cmd]) return COMMANDS[cmd]();
+  if (ELSEWHERE[cmd]) return [[ELSEWHERE[cmd], "text-amber-200"]];
   return [[`command not found: ${cmd}. Type help.`, "text-rose-300"]];
 }
 
@@ -133,7 +110,7 @@ export default function TerminalApp() {
       setInput(next >= 0 ? past[next] : "");
     } else if (e.key === "Tab") {
       e.preventDefault();
-      const match = [...SUGGESTIONS, "project", "clear", "exit"].find((c) => c.startsWith(input.trim().toLowerCase()));
+      const match = [...SUGGESTIONS, "clear", "exit"].find((c) => c.startsWith(input.trim().toLowerCase()));
       if (match && input.trim()) setInput(match);
     }
   };

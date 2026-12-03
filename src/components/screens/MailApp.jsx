@@ -30,13 +30,10 @@ export default function MailApp() {
           </div>
           <div className="mt-6 space-y-4 leading-relaxed text-slate-700">
             <p>Hi there,</p>
-            <p>
-              Thanks for stopping by my office. I'm an AI and data engineer who likes building things that
-              work outside the notebook: multi-agent systems, computer vision on small devices, and data
-              products people actually use.
-            </p>
+            <p>Thanks for stopping by my office.</p>
             <p>
               If you're hiring, want to collaborate, or just want to talk tech, I'd love to hear from you.
+              Reply here, or find me on LinkedIn and GitHub.
             </p>
             <p>— Kushal</p>
           </div>

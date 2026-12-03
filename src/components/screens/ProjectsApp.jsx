@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import projects from "../../data/projects";
 
 function useClock() {
@@ -67,10 +66,6 @@ function ProjectWindow({ project, onClose }) {
                 View code on GitHub
               </a>
             )}
-            <Link to={`/projects/${project.slug}`}
-              className="rounded-lg border border-white/20 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10">
-              Full project page
-            </Link>
           </div>
         </div>
       </article>
