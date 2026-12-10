@@ -1,63 +1,30 @@
 import achievements from "../data/achievements";
-import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
 
 export default function AchievementsSection() {
-  const [open, setOpen] = useState(null);
-
   return (
-    <section className="section-3d pb-32" id="achievements">
-      <motion.h2
-        className="section-title"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-      >
-        Achievements & Certifications
-      </motion.h2>
-      <div className="flex flex-wrap gap-8 justify-center">
-        {achievements.map((ach, i) => (
-          <motion.div
-            key={ach.title}
-            className="relative bg-[#0b0b18]/70 backdrop-blur-md border-2 border-yellow-400 shadow-yellow-400/40 
-              rounded-2xl shadow-lg flex flex-col items-center px-7 py-6 cursor-pointer transition-all hover:shadow-2xl"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.1 }}
-            onClick={() => setOpen(open === i ? null : i)}
-            whileHover={{ scale: 1.07 }}
-          >
-            <span className={`text-4xl mb-2 ${ach.rare ? "animate-pulse" : ""}`}>{ach.icon}</span>
-            <span className="text-xl font-bold text-white mb-1">{ach.title}</span>
-            <span className="text-[#00ffe7] text-sm">{ach.date}</span>
-            <AnimatePresence>
-              {open === i && (
-                <motion.div
-                  className="absolute left-1/2 top-full -translate-x-1/2 mt-4 bg-[#21213b] border border-[#00ffe7] rounded-lg shadow-2xl p-4 z-30 min-w-[210px]"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 20 }}
-                >
-                  <div className="font-semibold text-white mb-1">{ach.description}</div>
-                  {ach.proof && (
-                    <a
-                      href={ach.proof}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#00ffe7] underline"
-                    >
-                      View Proof
-                    </a>
-                  )}
-                  <div className="text-gray-400 text-xs mt-2">{ach.type}</div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.div>
-        ))}
-      </div>
-      <div className="text-center text-gray-400 text-sm mt-8">
-        Click any badge to learn more!
+    <section className="section-3d" id="achievements">
+      <div className="glass mx-auto w-full max-w-xl p-8 sm:p-10">
+        <p className="text-center text-xs font-medium uppercase tracking-[0.3em] text-cyan-300">Recognition</p>
+        <h2 className="section-title !mb-8 !mt-2">Achievements</h2>
+        <ul className="space-y-4">
+          {achievements.map((a) => (
+            <li key={a.title} className="rounded-xl border border-white/10 bg-white/[0.04] p-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-lg font-semibold text-white">{a.title}</h3>
+                <span className="text-sm text-cyan-300">{a.date}</span>
+              </div>
+              <p className="mt-1.5 text-sm text-slate-300">{a.description}</p>
+              <div className="mt-3 flex items-center gap-3">
+                <span className="rounded-full border border-white/15 px-2.5 py-0.5 text-xs text-slate-400">{a.type}</span>
+                {a.proof && (
+                  <a href={a.proof} target="_blank" rel="noopener noreferrer" className="text-sm text-cyan-300 hover:underline">
+                    View proof
+                  </a>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
