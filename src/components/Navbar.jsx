@@ -1,16 +1,35 @@
-import React from "react";
+import contact from "../data/contact";
+
+const LINKS = [
+  ["About", "#about"],
+  ["Timeline", "#timeline"],
+  ["Projects", "#projects"],
+  ["Skills", "#skills"],
+  ["Achievements", "#achievements"],
+  ["Contact", "#contact"],
+];
 
 export default function Navbar() {
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 bg-[#07070f]/60 backdrop-blur-lg shadow border-b border-white/10 flex justify-center py-3">
-      <div className="font-display font-medium flex gap-4 sm:gap-8 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-4 text-sm sm:text-base whitespace-nowrap">
-        <a href="#home" className="font-bold text-cyan-300 hover:underline underline-offset-4 transition">Home</a>
-        <a href="#about" className="font-bold text-cyan-300 hover:underline underline-offset-4 transition">About</a>
-        <a href="#timeline" className="font-bold text-cyan-300 hover:underline underline-offset-4 transition">Timeline</a>
-        <a href="#projects" className="font-bold text-cyan-300 hover:underline underline-offset-4 transition">Projects</a>
-        <a href="#skills" className="font-bold text-cyan-300 hover:underline underline-offset-4 transition">Skills</a>
-        <a href="#achievements" className="font-bold text-cyan-300 hover:underline underline-offset-4 transition">Achievements</a>
-        <a href="#contact" className="font-bold text-cyan-300 hover:underline underline-offset-4 transition">Contact</a>
+    <nav className="fixed left-0 top-0 z-50 w-full border-b border-white/10 bg-[#07070f]/60 backdrop-blur-lg">
+      <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-2.5">
+        <a href="#home" className="hidden font-display text-base font-bold text-white sm:block">
+          Kushal Sri Rangam
+        </a>
+        <div className="flex flex-1 gap-4 overflow-x-auto whitespace-nowrap font-display text-sm font-medium [scrollbar-width:none] sm:justify-center sm:gap-6 [&::-webkit-scrollbar]:hidden">
+          {LINKS.map(([label, href]) => (
+            <a key={href} href={href} className="text-slate-300 transition hover:text-white">
+              {label}
+            </a>
+          ))}
+        </div>
+        <a
+          href={contact.resume}
+          download
+          className="shrink-0 rounded-full bg-cyan-400 px-4 py-1.5 font-display text-sm font-semibold text-slate-950 transition hover:bg-cyan-300"
+        >
+          Resume
+        </a>
       </div>
     </nav>
   );

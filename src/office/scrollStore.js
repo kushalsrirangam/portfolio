@@ -1,7 +1,7 @@
-// Shared, non-React state read every frame by the 3D scene.
+// Shared, non-React scroll state read every frame by the office backdrop.
 // Keeping it outside React means scrolling never triggers re-renders.
 
-// Section ids in page order. Each one has a matching 3D "station".
+// Section ids in page order. Each one has a matching rendered shot.
 export const SECTION_IDS = [
   "home",
   "about",

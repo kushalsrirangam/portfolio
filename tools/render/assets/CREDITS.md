@@ -17,5 +17,6 @@ The models were converted to compressed GLB with WebP textures (1024 px).
 | `models/classic_laptop.glb` | Classic Laptop |
 | `models/office_notepads.glb` | Office Notepads |
 | `models/ceramic_vase_01.glb` | Ceramic Vase 01 |
-| `hdri/shanghai_bund_2k.hdr` | Shanghai Bund (HDRI) |
+| `hdri/shanghai_bund_2k.hdr` | Shanghai Bund (HDRI), used for the gallery prints |
 | `textures/herringbone_parquet_*` | Herringbone Parquet (texture) |
+

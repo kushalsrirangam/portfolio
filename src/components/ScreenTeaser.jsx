@@ -1,4 +1,4 @@
-import { openScreen } from "../three/screens";
+import { openScreen } from "../office/screens";
 
 // A page section whose content lives on one of the office screens: a short
 // line and a button that takes the visitor inside that screen. Keeps each

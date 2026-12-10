@@ -1,24 +1,23 @@
-import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Timeline from "./components/Timeline";
 import AchievementsSection from "./components/AchievementsSection";
 import ScreenTeaser from "./components/ScreenTeaser";
+import Backdrop from "./office/Backdrop";
 import Footer from "./components/Footer";
 import projects from "./data/projects";
 import ProjectDetails from "./components/pages/ProjectDetails";
-import ScreenLayer from "./components/screens/ScreenLayer";
+import ScreenLayer, { ScreenOnly } from "./components/screens/ScreenLayer";
 
-// The 3D office loads separately so the text appears first.
-const Scene3D = lazy(() => import("./three/Scene3D"));
 
 function Home() {
+  const screenOnly = new URLSearchParams(window.location.search).get("screen-only");
+  if (screenOnly) return <ScreenOnly id={screenOnly} />;
   return (
     <>
-      <Suspense fallback={null}>
-        <Scene3D />
-      </Suspense>
+      {/* The photoreal office behind the page (rendered in Blender) */}
+      <Backdrop />
       {/* Click a screen in the office to go inside it */}
       <ScreenLayer />
       <Navbar />

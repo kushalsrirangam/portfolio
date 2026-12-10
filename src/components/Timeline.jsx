@@ -1,28 +1,22 @@
-import { motion } from "framer-motion";
-
 import milestones from "../data/timeline";
 
 export default function Timeline() {
   return (
     <section className="section-3d text-white" id="timeline">
-      <h2 className="section-title">Milestones</h2>
-      <div className="mx-auto flex flex-col gap-6 max-w-2xl w-full">
-        {milestones.map((item, i) => (
-          <motion.div
-            key={item.title}
-            className="flex gap-4 items-start"
-            initial={{ opacity: 0, x: i % 2 === 0 ? -60 : 60 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: i * 0.2 }}
-          >
-            <div className="w-14 sm:w-20 text-base sm:text-lg flex-shrink-0 text-[#00ffe7] font-bold text-right drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">{item.date}</div>
-            <div className="glass p-4 flex-1 min-w-0 text-left">
-              <div className="font-semibold text-xl">{item.title}</div>
-              <div className="text-[#00ffe7] font-medium">{item.org}</div>
-              {item.desc && <div className="text-gray-300 text-md mt-1">{item.desc}</div>}
-            </div>
-          </motion.div>
-        ))}
+      <div className="glass mx-auto w-full max-w-xl p-8 sm:p-10">
+        <p className="text-center text-xs font-medium uppercase tracking-[0.3em] text-cyan-300">Journey</p>
+        <h2 className="section-title !mb-8 !mt-2">Milestones</h2>
+        <ol className="relative space-y-6 border-l border-white/15 pl-6">
+          {milestones.map((item) => (
+            <li key={item.title} className="relative">
+              <span className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full bg-cyan-300 ring-4 ring-cyan-300/15" />
+              <div className="text-sm font-medium text-cyan-300">{item.date}</div>
+              <div className="mt-0.5 text-lg font-semibold">{item.title}</div>
+              <div className="text-slate-400">{item.org}</div>
+              {item.desc && <div className="mt-1 text-sm text-slate-300">{item.desc}</div>}
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

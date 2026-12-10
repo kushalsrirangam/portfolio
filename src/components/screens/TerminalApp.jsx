@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import contact from "../../data/contact";
-import { closeScreen } from "../../three/screens";
+import { closeScreen } from "../../office/screens";
 
 const PROMPT = "kushal@office:~$";
 

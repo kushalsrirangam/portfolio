@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { SCREENS, hotspotEls, openScreen, closeScreen, useScreenState } from "../../three/screens";
+import { SCREENS, closeScreen, useScreenState } from "../../office/screens";
 import ProjectsApp from "./ProjectsApp";
 import TerminalApp from "./TerminalApp";
 import PresentationApp from "./PresentationApp";
@@ -12,9 +12,16 @@ const APPS = {
   mail: MailApp,
 };
 
-// Everything on the page for going "inside" the office's screens: the
-// glowing buttons over each screen, and the full-screen app once the camera
-// has flown in.
+// Used by tools/render/capture-screens.mjs: ?screen-only=<id> shows just
+// that screen's app, so it can be photographed onto the screen in the
+// rendered office.
+export function ScreenOnly({ id }) {
+  const App = APPS[id];
+  return <div className="fixed inset-0">{App ? <App /> : null}</div>;
+}
+
+// The full-screen app of the office screen the visitor went into (the
+// markers and the zoom live in src/office/Backdrop.jsx).
 export default function ScreenLayer() {
   const { focus, arrived } = useScreenState();
 
@@ -40,32 +47,7 @@ export default function ScreenLayer() {
 
   return (
     <>
-      {/* "Click to enter" buttons, moved over their screens by HotspotTracker */}
-      <div className="pointer-events-none fixed inset-0 z-30" aria-label="Screens in the office">
-        {SCREENS.map((s) => (
-          <button
-            key={s.id}
-            ref={(el) => {
-              if (el) hotspotEls[s.id] = el;
-              else delete hotspotEls[s.id];
-            }}
-            data-show="false"
-            tabIndex={-1}
-            onClick={() => openScreen(s.id)}
-            className="hotspot group absolute left-0 top-0 flex items-center gap-2 rounded-full border border-white/30 bg-black/55 py-1.5 pl-1.5 pr-3.5 text-sm font-medium text-white opacity-0 shadow-lg backdrop-blur-md transition-opacity duration-300 hover:border-cyan-300 hover:bg-black/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
-            style={{ pointerEvents: "none" }}
-            aria-label={`${s.hint}: ${s.label}`}
-          >
-            <span className="relative flex h-6 w-6 items-center justify-center">
-              <span className="absolute inset-0 animate-ping rounded-full bg-cyan-400/50" />
-              <span className="relative h-3 w-3 rounded-full bg-cyan-300" />
-            </span>
-            <span className="hotspot-label whitespace-nowrap">{s.hint}</span>
-          </button>
-        ))}
-      </div>
-
-      {/* The screen's app, once the camera is inside */}
+      {/* The screen's app, once the zoom has finished */}
       {focus && (
         <div
           role="dialog"
